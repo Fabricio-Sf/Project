@@ -7,6 +7,7 @@ class EstadoItem(str, Enum):
     REVISANDO = "REVISANDO"
     DOMINADO = "DOMINADO"
 
+#Criando um molde, O Material de estudo
 @dataclass
 class ItemEstudo:
     id: str
