@@ -1,6 +1,7 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from enum import Enum
+import uuid
 
 class EstadoItem(str, Enum):
     PENDENTE = "PENDENTE"
@@ -33,3 +34,23 @@ class ItemEstudo:
             self.acerto_seguidos = 0
             self.estado = EstadoItem.REVISANDO
  
+@dataclass(frozen=True)
+class Topico:
+    id: uuid.UUID
+    area: str
+    nome: str
+    criado_em: datetime
+
+    def __post__init__():
+        area = area.strip()
+        nome = nome.strip()
+        if id is not uuid:
+            TypeError("Id requer formato uuid")
+
+
+def mudar_Nome_Topico( topico: Topico, nome):
+    Topico_antigo = topico
+
+    Topico_novo = replace(Topico_antigo, nome=nome)
+
+    return Topico_novo
