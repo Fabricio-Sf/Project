@@ -10,3 +10,5 @@ class RepositorioItens(Protocol):
 #Prevendo funcionalidade da IA
 class ConselheiroIA(Protocol):
     def sugerir_foco(self, itens: list[ItemEstudo]) -> str: ...
+
+
